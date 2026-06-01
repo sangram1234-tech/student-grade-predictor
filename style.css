@@ -1,0 +1,276 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #20242c;
+    background: #eef3f6;
+}
+
+.app {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #d9e2e7;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 18px 45px rgba(43, 61, 79, 0.08);
+}
+
+.title-block {
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1d6f8f;
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+.title-block p:last-child {
+    margin-bottom: 0;
+    color: #61707d;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #c7d2d9;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 16px;
+    outline: none;
+    background: #fbfdfe;
+}
+
+input:focus {
+    border-color: #1d6f8f;
+    box-shadow: 0 0 0 3px rgba(29, 111, 143, 0.14);
+}
+
+.subjects-header {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.subjects-header h2 {
+    margin-bottom: 0;
+    font-size: 20px;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#addSubjectBtn,
+.secondary-btn {
+    color: #1d6f8f;
+    background: #e5f4f8;
+}
+
+.primary-btn {
+    color: #ffffff;
+    background: #1d6f8f;
+}
+
+button:hover {
+    filter: brightness(0.96);
+}
+
+.subjects-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 12px;
+}
+
+.subject-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 42px;
+    gap: 10px;
+    align-items: center;
+}
+
+.remove-btn {
+    width: 42px;
+    padding: 0;
+    color: #9b2531;
+    background: #fae8eb;
+    font-size: 22px;
+}
+
+.actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+}
+
+.report-panel {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+}
+
+.report-card {
+    border-radius: 8px;
+    padding: 22px;
+    background: #f8fbfc;
+    border: 1px solid #d9e2e7;
+}
+
+.report-card h2 {
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.result-grid div {
+    min-height: 86px;
+    padding: 14px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #dce5ea;
+}
+
+.result-grid span {
+    display: block;
+    margin-bottom: 8px;
+    color: #61707d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.result-grid strong {
+    font-size: 26px;
+}
+
+.subject-output {
+    margin-top: 22px;
+}
+
+.subject-output h3,
+.grade-scale h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+li {
+    margin-bottom: 8px;
+    color: #37424c;
+}
+
+.grade-scale {
+    border-radius: 8px;
+    padding: 18px;
+    background: #26333d;
+    color: #ffffff;
+}
+
+.grade-scale div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.grade-scale span {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #26333d;
+    background: #ffd166;
+    font-weight: 800;
+}
+
+@media (max-width: 820px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .app {
+        width: min(100% - 20px, 1120px);
+        padding: 10px 0;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .subject-row {
+        grid-template-columns: 1fr;
+    }
+
+    .remove-btn {
+        width: 100%;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions,
+    .subjects-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

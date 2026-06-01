@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="panel form-panel">
+            <div class="title-block">
+                <p class="eyebrow">Student Grade System</p>
+                <h1>Grade & Average Predictor</h1>
+                <p>Enter your subject marks to calculate total marks, average, and grade instantly.</p>
+            </div>
+
+            <form id="gradeForm">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" placeholder="Enter your name" required>
+
+                <div class="subjects-header">
+                    <h2>Subjects</h2>
+                    <button type="button" id="addSubjectBtn">+ Add Subject</button>
+                </div>
+
+                <div id="subjectsList" class="subjects-list"></div>
+
+                <div class="actions">
+                    <button type="submit" class="primary-btn">Predict Grade</button>
+                    <button type="button" id="resetBtn" class="secondary-btn">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel report-panel">
+            <div class="report-card" id="reportCard">
+                <p class="eyebrow">Report Card</p>
+                <h2 id="reportName">Your result will appear here</h2>
+
+                <div class="result-grid">
+                    <div>
+                        <span>Total Marks</span>
+                        <strong id="totalMarks">0</strong>
+                    </div>
+                    <div>
+                        <span>Average</span>
+                        <strong id="averageMarks">0.0</strong>
+                    </div>
+                    <div>
+                        <span>Grade</span>
+                        <strong id="gradeValue">-</strong>
+                    </div>
+                </div>
+
+                <div class="subject-output">
+                    <h3>Subject Marks</h3>
+                    <ul id="subjectReport">
+                        <li>Add subjects and marks to generate a report.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grade-scale">
+                <h3>Grade Criteria</h3>
+                <div><span>A</span>90 and above</div>
+                <div><span>B</span>80 - 89</div>
+                <div><span>C</span>70 - 79</div>
+                <div><span>D</span>60 - 69</div>
+                <div><span>F</span>Below 60</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
