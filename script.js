@@ -6,7 +6,6 @@ const resetBtn = document.getElementById("resetBtn");
 
 const reportName = document.getElementById("reportName");
 const totalMarks = document.getElementById("totalMarks");
-const maximumMarks = document.getElementById("maximumMarks");
 const averageMarks = document.getElementById("averageMarks");
 const gradeValue = document.getElementById("gradeValue");
 const subjectReport = document.getElementById("subjectReport");
@@ -88,8 +87,7 @@ function displayReport(name, subjects, marks) {
     const grade = assignGrade(average);
 
     reportName.textContent = name;
-    totalMarks.textContent = total.toFixed(1);
-    maximumMarks.textContent = maximumTotal.toFixed(1);
+    totalMarks.textContent = `${total.toFixed(1)} / ${maximumTotal.toFixed(1)}`;
     averageMarks.textContent = average.toFixed(1);
     gradeValue.textContent = grade;
 
@@ -105,7 +103,6 @@ function displayReport(name, subjects, marks) {
 function resetReport() {
     reportName.textContent = "Your result will appear here";
     totalMarks.textContent = "0";
-    maximumMarks.textContent = "0";
     averageMarks.textContent = "0.0";
     gradeValue.textContent = "-";
     subjectReport.innerHTML = "<li>Add subjects and marks to generate a report.</li>";
