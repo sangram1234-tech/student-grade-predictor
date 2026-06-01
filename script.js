@@ -6,9 +6,11 @@ const resetBtn = document.getElementById("resetBtn");
 
 const reportName = document.getElementById("reportName");
 const totalMarks = document.getElementById("totalMarks");
+const maximumMarks = document.getElementById("maximumMarks");
 const averageMarks = document.getElementById("averageMarks");
 const gradeValue = document.getElementById("gradeValue");
 const subjectReport = document.getElementById("subjectReport");
+const MAX_MARKS_PER_SUBJECT = 100;
 
 function createSubjectRow(subject = "", marks = "") {
     const row = document.createElement("div");
@@ -26,7 +28,7 @@ function createSubjectRow(subject = "", marks = "") {
     marksInput.className = "subject-marks";
     marksInput.placeholder = "Marks";
     marksInput.min = "0";
-    marksInput.max = "100";
+    marksInput.max = String(MAX_MARKS_PER_SUBJECT);
     marksInput.value = marks;
     marksInput.required = true;
 
@@ -57,8 +59,12 @@ function calculateTotal(marks) {
     }, 0);
 }
 
-function calculateAverage(total, subjectCount) {
-    return total / subjectCount;
+function calculateMaximumMarks(subjectCount) {
+    return subjectCount * MAX_MARKS_PER_SUBJECT;
+}
+
+function calculateAverage(total, maximumTotal) {
+    return (total / maximumTotal) * 100;
 }
 
 function assignGrade(average) {
@@ -77,11 +83,13 @@ function assignGrade(average) {
 
 function displayReport(name, subjects, marks) {
     const total = calculateTotal(marks);
-    const average = calculateAverage(total, marks.length);
+    const maximumTotal = calculateMaximumMarks(marks.length);
+    const average = calculateAverage(total, maximumTotal);
     const grade = assignGrade(average);
 
     reportName.textContent = name;
     totalMarks.textContent = total.toFixed(1);
+    maximumMarks.textContent = maximumTotal.toFixed(1);
     averageMarks.textContent = average.toFixed(1);
     gradeValue.textContent = grade;
 
@@ -97,6 +105,7 @@ function displayReport(name, subjects, marks) {
 function resetReport() {
     reportName.textContent = "Your result will appear here";
     totalMarks.textContent = "0";
+    maximumMarks.textContent = "0";
     averageMarks.textContent = "0.0";
     gradeValue.textContent = "-";
     subjectReport.innerHTML = "<li>Add subjects and marks to generate a report.</li>";
@@ -120,8 +129,8 @@ gradeForm.addEventListener("submit", function (event) {
             return;
         }
 
-        if (markInputs[i].value === "" || mark < 0 || mark > 100) {
-            alert("Please enter marks between 0 and 100.");
+        if (markInputs[i].value === "" || mark < 0 || mark > MAX_MARKS_PER_SUBJECT) {
+            alert(`Please enter marks between 0 and ${MAX_MARKS_PER_SUBJECT}.`);
             return;
         }
 
